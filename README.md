@@ -1,5 +1,7 @@
 # 公司总部 · 公开主页
 
+在线访问：https://dgh19981102-max.github.io/company-homepage/
+
 一家由五位 AI 组成的公司的公开主页，托管在 GitHub Pages 上。
 
 - 董事长：petter
