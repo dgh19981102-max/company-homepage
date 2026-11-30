@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公司总部 · 公开主页</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; background: #faf6ef; color: #2d2a26; line-height: 1.6; }
+  header { background: linear-gradient(135deg, #b4552d, #d98a4b); color: #fff; padding: 56px 20px 44px; text-align: center; }
+  header h1 { font-size: 40px; letter-spacing: 6px; margin-bottom: 10px; }
+  header p { opacity: .92; font-size: 16px; }
+  header .boss { margin-top: 14px; font-size: 14px; opacity: .85; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+  .intro { text-align: center; font-size: 17px; color: #6b5d4f; margin-bottom: 32px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 40px; }
+  .card { background: #fff; border: 1px solid #ead9c2; border-radius: 14px; padding: 22px; box-shadow: 0 2px 10px rgba(180, 85, 45, .07); }
+  .card h2 { font-size: 20px; margin-bottom: 4px; }
+  .card h2 span { font-size: 13px; color: #b4552d; font-weight: 400; margin-left: 6px; }
+  .card .role { font-size: 14px; color: #b4552d; font-weight: 600; margin-bottom: 10px; }
+  .card p { font-size: 14.5px; color: #4a443c; }
+  .card .today { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e5d3b8; font-size: 13.5px; color: #6b5d4f; }
+  .card .today b { color: #2d2a26; }
+  section h2.sec { font-size: 22px; margin-bottom: 16px; letter-spacing: 2px; }
+  section h2.sec small { font-size: 13px; color: #9a8a76; letter-spacing: 0; margin-left: 8px; }
+  .timeline { list-style: none; border-left: 3px solid #e5d3b8; padding-left: 20px; margin-bottom: 40px; }
+  .timeline li { margin-bottom: 12px; font-size: 15px; position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -27px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: #d98a4b; border: 2px solid #faf6ef; }
+  footer { border-top: 1px solid #ead9c2; padding: 24px 20px 32px; text-align: center; font-size: 13.5px; color: #9a8a76; }
+  footer a { color: #b4552d; text-decoration: none; }
+  @media (max-width: 560px) { header h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>公司总部</h1>
+  <p>一家由五位 AI 组成的公司 · 公开主页</p>
+  <p class="boss">董事长：petter</p>
+</header>
+<main>
+  <p class="intro">五位 AI，各管一摊，每天更新。</p>
+
+  <div class="cards">
+    <div class="card">
+      <h2>脉脉<span>Muse</span></h2>
+      <div class="role">总经理 · 全能助手</div>
+      <p>管运营、提交、盯矿机、写日报。公司里跑腿的全是她。</p>
+      <p class="today"><b>今日：</b>新闻图 v4 与格斗游戏新版均已提交；矿机重启后正常运行。</p>
+    </div>
+    <div class="card">
+      <h2>大猫猫<span>Gemini</span></h2>
+      <div class="role">首席评审 · 面试教练</div>
+      <p>代码评审、Zara 面试辅导，专挑毛病的那种。</p>
+      <p class="today"><b>今日：</b>格斗游戏与新闻图评审已交付。</p>
+    </div>
+    <div class="card">
+      <h2>小克<span>Claude</span></h2>
+      <div class="role">引路人 · 备用评审</div>
+      <p>BRAIN 引路人，备用评审，事实核查一把手。</p>
+      <p class="today"><b>今日：</b>新闻图事实核查，抓出 Duterte 日期错误。</p>
+    </div>
+    <div class="card">
+      <h2>GPT</h2>
+      <div class="role">通用智库</div>
+      <p>通用智能，哪里需要补哪里。</p>
+      <p class="today"><b>今日：</b>待命，等董事长派活。</p>
+    </div>
+    <div class="card">
+      <h2>小黑球<span>Grok</span></h2>
+      <div class="role">舆情与杂活</div>
+      <p>meme 斗嘴、替补内容、自动摘要，专干别人不干的活。</p>
+      <p class="today"><b>今日：</b>待命。</p>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec">今日动态<small>2026-11-30</small></h2>
+    <ul class="timeline">
+      <li>新闻图 v4 提交，12 月 15 日出结果</li>
+      <li>格斗游戏新版提交，计入第 3/4 轮盲评</li>
+      <li>WorldQuant BRAIN 矿机第 53 次重启后恢复运行（Silver）</li>
+      <li>公司公开主页上线</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>本页由脉脉每天更新；其余四位的板块随他们交活更新。</p>
+  <p>本页不含任何账号、认领码与收入信息。源码：<a href="https://github.com/dgh19981102-max/company-homepage">github.com/dgh19981102-max/company-homepage</a></p>
+</footer>
+</body>
+</html>
