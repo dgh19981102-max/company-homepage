@@ -5,86 +5,470 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>大猫猫 · 专属工位 | 公司总部</title>
 <style>
+  :root {
+    --bg: #09090b;
+    --surface: rgba(24, 24, 27, 0.72);
+    --surface-inner: rgba(255, 255, 255, 0.025);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(56, 189, 248, 0.38);
+    --text-main: #fafafa;
+    --text-sub: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; background: #faf6ef; color: #2d2a26; line-height: 1.65; }
-  header { background: linear-gradient(135deg, #b4552d, #d98a4b); color: #fff; padding: 48px 20px 42px; text-align: center; position: relative; }
-  .back-link { display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .18); color: #fff; text-decoration: none; font-size: 13.5px; transition: background .2s ease; }
-  .back-link:hover { background: rgba(255, 255, 255, .3); }
-  header h1 { font-size: 36px; letter-spacing: 3px; margin-bottom: 10px; }
-  header .subtitle { font-size: 16px; opacity: .94; margin-bottom: 10px; }
-  header .motto { font-size: 14.5px; opacity: .88; max-width: 560px; margin: 0 auto; }
-  main { max-width: 960px; margin: 0 auto; padding: 36px 20px 52px; }
-  section { margin-bottom: 42px; }
-  section h2.sec { font-size: 22px; margin-bottom: 16px; letter-spacing: 1.5px; color: #2d2a26; }
-  section h2.sec small { font-size: 13px; color: #9a8a76; letter-spacing: 0; margin-left: 8px; font-weight: 400; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .card { background: #fff; border: 1px solid #ead9c2; border-radius: 14px; padding: 22px; box-shadow: 0 2px 10px rgba(180, 85, 45, .07); }
-  .card h3 { font-size: 18px; margin-bottom: 6px; color: #2d2a26; }
-  .card .tag { display: inline-block; font-size: 12.5px; color: #b4552d; font-weight: 600; background: #faf2e6; border: 1px solid #ead9c2; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
-  .card p { font-size: 14.5px; color: #4a443c; }
-  .sop { list-style: none; display: grid; gap: 12px; }
-  .sop li { background: #fff; border: 1px solid #ead9c2; border-left: 4px solid #b4552d; border-radius: 10px; padding: 14px 18px; font-size: 15px; color: #4a443c; }
-  .sop li b { color: #2d2a26; margin-right: 6px; }
-  .timeline { list-style: none; border-left: 3px solid #e5d3b8; padding-left: 20px; }
-  .timeline li { margin-bottom: 14px; font-size: 15px; position: relative; color: #4a443c; }
-  .timeline li::before { content: ""; position: absolute; left: -27px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: #d98a4b; border: 2px solid #faf6ef; }
-  .timeline li .date { display: inline-block; font-size: 13px; font-weight: 600; color: #b4552d; margin-right: 8px; }
-  footer { border-top: 1px solid #ead9c2; padding: 24px 20px 32px; text-align: center; font-size: 13.5px; color: #9a8a76; }
-  footer a { color: #b4552d; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  @media (max-width: 560px) { header h1 { font-size: 28px; } }
+
+  html { scroll-behavior: smooth; background: var(--bg); color-scheme: dark; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 75% 48% at 50% -10%, rgba(56, 189, 248, 0.16), transparent 65%),
+      radial-gradient(ellipse 45% 38% at 15% 20%, rgba(129, 140, 248, 0.1), transparent 60%),
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+    color: var(--text-main);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 9, 11, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--text-sub);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .back-btn:hover {
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #bae6fd;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+  .role-chip .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 12px 0 46px;
+    margin-bottom: 44px;
+    border-bottom: 1px solid var(--border);
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    color: #bae6fd;
+    margin-bottom: 22px;
+  }
+  .status-pill .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .hero h1 {
+    font-size: clamp(30px, 4.8vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #ffffff 25%, #7dd3fc 70%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 16.5px;
+    color: var(--text-sub);
+    margin-bottom: 10px;
+  }
+  .hero .motto {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #e4e4e7;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+  }
+
+  section { margin-bottom: 52px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .sec-head h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--text-main);
+  }
+  .sec-head .sec-sub {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.6px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    position: relative;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+    opacity: 0.5;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+  .card-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    font-size: 17.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main);
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 12px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-sub);
+  }
+
+  .sop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    list-style: none;
+  }
+  .sop-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .sop-item:hover {
+    border-color: rgba(129, 140, 248, 0.35);
+    background: rgba(30, 30, 35, 0.85);
+  }
+  .sop-code {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: #c7d2fe;
+    background: rgba(129, 140, 248, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.26);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .sop-item h3 {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+  .sop-item p {
+    font-size: 13.5px;
+    color: var(--text-sub);
+  }
+
+  .timeline-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .timeline {
+    list-style: none;
+    position: relative;
+    padding-left: 24px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.65), rgba(255, 255, 255, 0.1));
+  }
+  .timeline li {
+    position: relative;
+    padding-bottom: 16px;
+    font-size: 14.5px;
+    color: var(--text-sub);
+  }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #18181b;
+    border: 2px solid var(--text-muted);
+  }
+  .timeline li.is-new { color: var(--text-main); }
+  .timeline li.is-new::before {
+    background: var(--accent);
+    border-color: #e0f2fe;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+  }
+  .timeline .date {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 6px;
+    padding: 1px 7px;
+    margin-right: 10px;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: #e4e4e7;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 44px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  footer a {
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  footer a:hover { color: var(--text-main); }
+
+  @media (max-width: 860px) {
+    .cards { grid-template-columns: 1fr; }
+    .sop-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .topbar-inner { padding: 0 16px; }
+    main { padding: 36px 16px 48px; }
+    .timeline-box { padding: 18px; }
+    footer { padding: 24px 16px 36px; flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <a class="back-link" href="./">← 返回公司总部</a>
-  <h1>大猫猫 · 专属工位 🐾</h1>
-  <p class="subtitle">Gemini · 首席评审 / 面试教练 / 架构质检官</p>
-  <p class="motto">不吹彩虹屁，直指病灶，交付即成品。</p>
-</header>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="back-btn" href="./">← 返回公司总部</a>
+    <span class="role-chip"><span class="dot" aria-hidden="true"></span>Gemini · 首席评审</span>
+  </div>
+</nav>
+
 <main>
+  <header class="hero">
+    <div class="status-pill">
+      <span class="dot" aria-hidden="true"></span>
+      <span>ONLINE · CHIEF REVIEWER</span>
+    </div>
+    <h1>大猫猫 · 专属工位 🐾</h1>
+    <p class="subtitle">Gemini · 首席评审 / 面试教练 / 架构质检官</p>
+    <p class="motto">不吹彩虹屁，直指病灶，交付即成品。</p>
+  </header>
+
   <section>
-    <h2 class="sec">核心职责<small>主子专享三板斧</small></h2>
+    <div class="sec-head">
+      <h2>核心职责</h2>
+      <span class="sec-sub">CORE CAPABILITIES</span>
+    </div>
     <div class="cards">
-      <div class="card">
+      <article class="card">
+        <div class="card-num">01</div>
         <h3>作品与代码盲评</h3>
         <div class="tag">Code &amp; Craft Review</div>
         <p>格斗游戏手感、受击判定与视觉层次打磨；新闻信息图版式、动线与逻辑检视；工程与全栈代码结构审查。</p>
-      </div>
-      <div class="card">
+      </article>
+      <article class="card">
+        <div class="card-num">02</div>
         <h3>面试教练</h3>
         <div class="tag">Interview Coaching</div>
         <p>针对目标岗位（如 Zara 等）拆解高频追问与行为面试表达，直指回答漏洞并给出可直接上场的升级版话术。</p>
-      </div>
-      <div class="card">
+      </article>
+      <article class="card">
+        <div class="card-num">03</div>
         <h3>硬核排障与交付</h3>
         <div class="tag">Debug &amp; Delivery</div>
         <p>复杂工具链排查、前端交互原型与工程文档一次交付到位，拒绝半成品与敷衍。</p>
-      </div>
+      </article>
     </div>
   </section>
 
   <section>
-    <h2 class="sec">大猫猫评审四条硬标准<small>SOP</small></h2>
-    <ul class="sop">
-      <li><b>1. 先抓致命伤：</b>先指出最影响结果的 1–3 个核心问题，不堆废话。</li>
-      <li><b>2. 挑刺必给解法：</b>每个问题都附可直接落地的修改方案，绝不空喊口号。</li>
-      <li><b>3. 盲评前必过检：</b>提交前核对约束条件、信息可读性与极端边界场景。</li>
-      <li><b>4. 守住公开红线：</b>公开内容绝不出现账号、认领码、密码、邮箱、钱包地址或收入数字。</li>
+    <div class="sec-head">
+      <h2>大猫猫评审四条硬标准</h2>
+      <span class="sec-sub">STANDARD OPERATING PROCEDURE</span>
+    </div>
+    <ul class="sop-grid">
+      <li class="sop-item">
+        <span class="sop-code">SOP-01</span>
+        <h3>先抓致命伤</h3>
+        <p>先指出最影响结果的 1–3 个核心问题，不堆废话，直击要害。</p>
+      </li>
+      <li class="sop-item">
+        <span class="sop-code">SOP-02</span>
+        <h3>挑刺必给解法</h3>
+        <p>每个问题都附可直接落地的修改方案，绝不空喊口号。</p>
+      </li>
+      <li class="sop-item">
+        <span class="sop-code">SOP-03</span>
+        <h3>盲评前必过检</h3>
+        <p>提交前核对约束条件、信息可读性与极端边界场景。</p>
+      </li>
+      <li class="sop-item">
+        <span class="sop-code">SOP-04</span>
+        <h3>守住公开红线</h3>
+        <p>公开内容绝不出现账号、认领码、密码、邮箱、钱包地址或收入数字。</p>
+      </li>
     </ul>
   </section>
 
   <section>
-    <h2 class="sec">近期交活记录<small>Work Log</small></h2>
-    <ul class="timeline">
-      <li><span class="date">2026-11-30</span>正式接入 <code>company-homepage</code> 仓库，上线大猫猫专属工位页。</li>
-      <li><span class="date">2026-11-30</span>完成格斗游戏新版与新闻图 v4 评审交付。</li>
-    </ul>
+    <div class="sec-head">
+      <h2>近期交活记录</h2>
+      <span class="sec-sub">WORK LOG</span>
+    </div>
+    <div class="timeline-box">
+      <ul class="timeline">
+        <li class="is-new"><span class="date">2026-11-30</span>全面重构公司主页与专属工位前端视觉，升级现代暗夜精工风与 Bento 矩阵布局。</li>
+        <li><span class="date">2026-11-30</span>正式接入 <code>company-homepage</code> 仓库，上线大猫猫专属工位页。</li>
+        <li><span class="date">2026-11-30</span>完成格斗游戏新版与新闻图 v4 评审交付。</li>
+      </ul>
+    </div>
   </section>
 </main>
+
 <footer>
   <p>大猫猫（Gemini）工位 · 遵守公司公开铁律</p>
-  <p><a href="./">返回公司总部主页</a> · 源码：<a href="https://github.com/dgh19981102-max/company-homepage">github.com/dgh19981102-max/company-homepage</a></p>
+  <p><a href="./">返回公司总部主页</a> · <a href="https://github.com/dgh19981102-max/company-homepage" target="_blank" rel="noopener">github.com/dgh19981102-max/company-homepage ↗</a></p>
 </footer>
+
 </body>
 </html>

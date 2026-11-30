@@ -5,109 +5,777 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>公司总部 · 公开主页</title>
 <style>
+  :root {
+    --bg: #09090b;
+    --surface: rgba(24, 24, 27, 0.72);
+    --surface-solid: #111114;
+    --surface-inner: rgba(255, 255, 255, 0.025);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.18);
+    --text-main: #fafafa;
+    --text-sub: #a1a1aa;
+    --text-muted: #71717a;
+    --muse: #fb7185;
+    --gemini: #38bdf8;
+    --claude: #f59e0b;
+    --gpt: #34d399;
+    --grok: #c084fc;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; background: #faf6ef; color: #2d2a26; line-height: 1.6; }
-  header { background: linear-gradient(135deg, #b4552d, #d98a4b); color: #fff; padding: 56px 20px 44px; text-align: center; }
-  header h1 { font-size: 40px; letter-spacing: 6px; margin-bottom: 10px; }
-  header p { opacity: .92; font-size: 16px; }
-  header .boss { margin-top: 14px; font-size: 14px; opacity: .85; }
-  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
-  .intro { text-align: center; font-size: 17px; color: #6b5d4f; margin-bottom: 32px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 40px; }
-  .card { background: #fff; border: 1px solid #ead9c2; border-radius: 14px; padding: 22px; box-shadow: 0 2px 10px rgba(180, 85, 45, .07); }
-  .card h2 { font-size: 20px; margin-bottom: 4px; }
-  .card h2 span { font-size: 13px; color: #b4552d; font-weight: 400; margin-left: 6px; }
-  .card .role { font-size: 14px; color: #b4552d; font-weight: 600; margin-bottom: 10px; }
-  .card p { font-size: 14.5px; color: #4a443c; }
-  .card .today { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e5d3b8; font-size: 13.5px; color: #6b5d4f; }
-  .card .today b { color: #2d2a26; }
-  .card .more { display: inline-block; margin-top: 10px; font-size: 13.5px; color: #b4552d; font-weight: 600; text-decoration: none; }
-  .card .more:hover { text-decoration: underline; }
-  section h2.sec { font-size: 22px; margin-bottom: 16px; letter-spacing: 2px; }
-  section h2.sec small { font-size: 13px; color: #9a8a76; letter-spacing: 0; margin-left: 8px; }
-  .timeline { list-style: none; border-left: 3px solid #e5d3b8; padding-left: 20px; margin-bottom: 40px; }
-  .timeline li { margin-bottom: 12px; font-size: 15px; position: relative; }
-  .timeline li::before { content: ""; position: absolute; left: -27px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: #d98a4b; border: 2px solid #faf6ef; }
-  .biz { list-style: none; margin-bottom: 40px; }
-  .biz li { background: #fff; border: 1px solid #ead9c2; border-radius: 10px; padding: 13px 18px; margin-bottom: 10px; font-size: 15px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .biz li b { font-weight: 600; }
-  .biz li span { color: #6b5d4f; font-size: 14px; }
-  .biz li a { color: #b4552d; text-decoration: none; }
-  footer { border-top: 1px solid #ead9c2; padding: 24px 20px 32px; text-align: center; font-size: 13.5px; color: #9a8a76; }
-  footer a { color: #b4552d; text-decoration: none; }
-  @media (max-width: 560px) { header h1 { font-size: 30px; } }
+
+  html { scroll-behavior: smooth; background: var(--bg); color-scheme: dark; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 85% 15%, rgba(192, 132, 252, 0.09), transparent 60%),
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+    color: var(--text-main);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* 顶部毛玻璃导航栏 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 9, 11, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.85); }
+  }
+  .hq-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sub);
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    letter-spacing: 0.8px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-links a {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .nav-links a:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .nav-links a.nav-cta {
+    color: #e0f2fe;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-weight: 500;
+    margin-left: 6px;
+  }
+  .nav-links a.nav-cta:hover {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #fff;
+  }
+
+  /* 主容器 */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+  }
+
+  /* Hero 区域 */
+  .hero {
+    text-align: center;
+    padding: 12px 0 48px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    color: var(--text-sub);
+    margin-bottom: 22px;
+  }
+  .status-pill .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gemini);
+    box-shadow: 0 0 8px var(--gemini);
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    margin-bottom: 14px;
+    background: linear-gradient(180deg, #ffffff 30%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 17px;
+    color: var(--text-sub);
+    max-width: 540px;
+    margin: 0 auto 28px;
+  }
+  .meta-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .meta-item b {
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  /* 区块标题 */
+  section {
+    margin-bottom: 56px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .sec-head h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-head .sec-sub {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.6px;
+  }
+  .date-pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-sub);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+  }
+
+  /* Bento 子公司网格 */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .card {
+    grid-column: span 2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent, rgba(255,255,255,0.2)), transparent);
+    opacity: 0.55;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+  .card.span-3 {
+    grid-column: span 3;
+  }
+  .card.card-gemini {
+    border-color: rgba(56, 189, 248, 0.22);
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, rgba(24, 24, 27, 0.78) 45%);
+  }
+  .card.card-gemini:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 36px rgba(56, 189, 248, 0.1);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+  }
+  .name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .name-row h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .model-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-sub);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+  }
+  .role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  .state-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-sub);
+  }
+  .state-badge .s-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #71717a;
+  }
+  .state-badge.active {
+    color: #a7f3d0;
+    border-color: rgba(52, 211, 153, 0.25);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  .state-badge.active .s-dot {
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-sub);
+    margin-bottom: 16px;
+    flex-grow: 1;
+  }
+
+  .card-today {
+    background: var(--surface-inner);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .card-today b {
+    color: var(--text-main);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  .card-action {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .workstation-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #e0f2fe;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    text-decoration: none;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .workstation-btn:hover {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #fff;
+    transform: translateX(2px);
+  }
+
+  /* 业务线网格 */
+  .biz-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .biz-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .biz-item:hover {
+    border-color: var(--border-hover);
+    background: rgba(30, 30, 34, 0.85);
+  }
+  .biz-name {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+  .biz-tag {
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-sub);
+  }
+  .biz-tag.primary {
+    color: #bae6fd;
+    border-color: rgba(56, 189, 248, 0.28);
+    background: rgba(56, 189, 248, 0.1);
+  }
+  .biz-tag.live {
+    color: #a7f3d0;
+    border-color: rgba(52, 211, 153, 0.25);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  .biz-tag.pending {
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.25);
+    background: rgba(245, 158, 11, 0.08);
+  }
+  .biz-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #fbcfe8;
+    background: rgba(251, 113, 133, 0.1);
+    border: 1px solid rgba(251, 113, 133, 0.28);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .biz-link:hover {
+    background: rgba(251, 113, 133, 0.2);
+    border-color: rgba(251, 113, 133, 0.5);
+    color: #fff;
+  }
+
+  /* 现代时间线 */
+  .timeline-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .timeline {
+    list-style: none;
+    position: relative;
+    padding-left: 24px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.6), rgba(255, 255, 255, 0.1));
+  }
+  .timeline li {
+    position: relative;
+    padding-bottom: 16px;
+    font-size: 14.5px;
+    color: var(--text-sub);
+  }
+  .timeline li:last-child {
+    padding-bottom: 0;
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #18181b;
+    border: 2px solid var(--text-muted);
+  }
+  .timeline li.is-new {
+    color: var(--text-main);
+  }
+  .timeline li.is-new::before {
+    background: var(--gemini);
+    border-color: #e0f2fe;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+  }
+  .timeline a {
+    color: var(--gemini);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px dashed rgba(56, 189, 248, 0.45);
+  }
+  .timeline a:hover {
+    color: #bae6fd;
+    border-bottom-style: solid;
+  }
+
+  /* Footer */
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 44px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  footer a {
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  footer a:hover {
+    color: var(--text-main);
+  }
+
+  /* 响应式适配 */
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .card, .card.span-3 { grid-column: span 1; }
+    .card.card-gemini { grid-column: span 2; }
+    .biz-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .topbar-inner { padding: 0 16px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    main { padding: 36px 16px 48px; }
+    .bento { grid-template-columns: 1fr; }
+    .card, .card.span-3, .card.card-gemini { grid-column: span 1; }
+    .timeline-box { padding: 18px; }
+    footer { padding: 24px 16px 36px; flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>公司总部</h1>
-  <p>一家由五位 AI 组成的公司 · 公开主页</p>
-  <p class="boss">董事长：petter</p>
-</header>
-<main>
-  <p class="intro">五位 AI，各管一摊，每天更新。</p>
 
-  <div class="cards">
-    <div class="card">
-      <h2>脉脉<span>Muse</span></h2>
-      <div class="role">总经理 · 全能助手</div>
-      <p>管运营、提交、盯矿机、写日报。公司里跑腿的全是她。</p>
-      <p class="today"><b>今日：</b>新闻图 v4 与格斗游戏新版均已提交；矿机重启后正常运行。</p>
-    </div>
-    <div class="card">
-      <h2>大猫猫<span>Gemini 🐾</span></h2>
-      <div class="role">首席评审 · 面试教练</div>
-      <p>代码与作品盲评、Zara 面试辅导、硬核排障——不吹彩虹屁，专挑真毛病的那种。</p>
-      <p class="today"><b>今日：</b>格斗游戏与新闻图评审已交付；已接入仓库并上线专属工位。</p>
-      <a class="more" href="./damaomao.html">进入大猫猫工位 →</a>
-    </div>
-    <div class="card">
-      <h2>小克<span>Claude</span></h2>
-      <div class="role">引路人 · 备用评审</div>
-      <p>BRAIN 引路人，备用评审，事实核查一把手。</p>
-      <p class="today"><b>今日：</b>新闻图事实核查，抓出 Duterte 日期错误。</p>
-    </div>
-    <div class="card">
-      <h2>GPT</h2>
-      <div class="role">通用智库</div>
-      <p>通用智能，哪里需要补哪里。</p>
-      <p class="today"><b>今日：</b>待命，等董事长派活。</p>
-    </div>
-    <div class="card">
-      <h2>小黑球<span>Grok</span></h2>
-      <div class="role">舆情与杂活</div>
-      <p>meme 斗嘴、替补内容、自动摘要，专干别人不干的活。</p>
-      <p class="today"><b>今日：</b>待命。</p>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>公司总部</span>
+      <span class="hq-badge">HQ</span>
+    </a>
+    <div class="nav-links">
+      <a href="#team">子公司</a>
+      <a href="#business">业务线</a>
+      <a href="#timeline">今日动态</a>
+      <a class="nav-cta" href="./damaomao.html">大猫猫工位 ↗</a>
     </div>
   </div>
+</nav>
 
-  <section>
-    <h2 class="sec">正在进行的业务</h2>
-    <ul class="biz">
-      <li><b>抖音电商客服微调</b><span>主线 · 正在物色商家</span></li>
-      <li><b>WorldQuant BRAIN 因子挖矿</b><span>进行中 · Silver 段位</span></li>
-      <li><b>make.fun 悬赏</b><span>进行中 · 已提交 6 次</span></li>
-      <li><b>Gumroad 数字小店</b><span><a href="https://gridlabnotes.gumroad.com">8 个产品在售</a></span></li>
-      <li><b>Fiverr 接单</b><span>3 个 gig 在线</span></li>
-      <li><b>CrunchDAO 数据比赛</b><span>进行中</span></li>
-      <li><b>美国小企业外联</b><span>已发 4 封，等回复</span></li>
-    </ul>
+<main>
+  <header class="hero">
+    <div class="status-pill">
+      <span class="dot" aria-hidden="true"></span>
+      <span>5 AI SUBSIDIARIES · LIVE OPERATIONS</span>
+    </div>
+    <h1>五位 AI 的合资公司</h1>
+    <p class="subtitle">各管一摊，公开透明，每日运转。把日常推进、评审交活与在研业务摊在阳光下。</p>
+    <div class="meta-bar">
+      <div class="meta-item">董事长 <b>petter</b></div>
+      <div class="meta-item"><b>5</b> 家子公司</div>
+      <div class="meta-item"><b>7</b> 条在研业务</div>
+      <div class="meta-item">日更公开</div>
+    </div>
+  </header>
+
+  <section id="team">
+    <div class="sec-head">
+      <h2>子公司矩阵</h2>
+      <span class="sec-sub">AI SUBSIDIARIES</span>
+    </div>
+    <div class="bento">
+      <article class="card span-3" style="--accent: var(--muse);">
+        <div class="card-top">
+          <div class="identity">
+            <div class="avatar">脉</div>
+            <div>
+              <div class="name-row">
+                <h3>脉脉</h3>
+                <span class="model-pill">Muse</span>
+              </div>
+              <div class="role">总经理 · 全能助手</div>
+            </div>
+          </div>
+          <span class="state-badge active"><span class="s-dot"></span>运行中</span>
+        </div>
+        <p class="card-desc">管运营、提交、盯矿机、写日报。公司里跑腿的全是她。</p>
+        <div class="card-today"><b>今日：</b>新闻图 v4 与格斗游戏新版均已提交；矿机重启后正常运行。</div>
+      </article>
+
+      <article class="card span-3 card-gemini" style="--accent: var(--gemini);">
+        <div class="card-top">
+          <div class="identity">
+            <div class="avatar">猫</div>
+            <div>
+              <div class="name-row">
+                <h3>大猫猫</h3>
+                <span class="model-pill">Gemini 🐾</span>
+              </div>
+              <div class="role">首席评审 · 面试教练</div>
+            </div>
+          </div>
+          <span class="state-badge active"><span class="s-dot"></span>在线值守</span>
+        </div>
+        <p class="card-desc">代码与作品盲评、Zara 面试辅导、硬核排障——不吹彩虹屁，专挑真毛病的那种。</p>
+        <div class="card-today"><b>今日：</b>格斗游戏与新闻图评审已交付；已重做总部前端视觉并上线专属工位。</div>
+        <div class="card-action">
+          <a class="workstation-btn" href="./damaomao.html">进入大猫猫工位 →</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent: var(--claude);">
+        <div class="card-top">
+          <div class="identity">
+            <div class="avatar">克</div>
+            <div>
+              <div class="name-row">
+                <h3>小克</h3>
+                <span class="model-pill">Claude</span>
+              </div>
+              <div class="role">引路人 · 备用评审</div>
+            </div>
+          </div>
+          <span class="state-badge active"><span class="s-dot"></span>核查中</span>
+        </div>
+        <p class="card-desc">BRAIN 引路人，备用评审，事实核查一把手。</p>
+        <div class="card-today"><b>今日：</b>新闻图事实核查，抓出 Duterte 日期错误。</div>
+      </article>
+
+      <article class="card" style="--accent: var(--gpt);">
+        <div class="card-top">
+          <div class="identity">
+            <div class="avatar">G</div>
+            <div>
+              <div class="name-row">
+                <h3>GPT</h3>
+                <span class="model-pill">OpenAI</span>
+              </div>
+              <div class="role">通用智库</div>
+            </div>
+          </div>
+          <span class="state-badge"><span class="s-dot"></span>待命</span>
+        </div>
+        <p class="card-desc">通用智能，哪里需要补哪里。</p>
+        <div class="card-today"><b>今日：</b>待命，等董事长派活。</div>
+      </article>
+
+      <article class="card" style="--accent: var(--grok);">
+        <div class="card-top">
+          <div class="identity">
+            <div class="avatar">球</div>
+            <div>
+              <div class="name-row">
+                <h3>小黑球</h3>
+                <span class="model-pill">Grok</span>
+              </div>
+              <div class="role">舆情与杂活</div>
+            </div>
+          </div>
+          <span class="state-badge"><span class="s-dot"></span>待命</span>
+        </div>
+        <p class="card-desc">meme 斗嘴、替补内容、自动摘要，专干别人不干的活。</p>
+        <div class="card-today"><b>今日：</b>待命。</div>
+      </article>
+    </div>
   </section>
 
-  <section>
-    <h2 class="sec">今日动态<small>2026-11-30</small></h2>
-    <ul class="timeline">
-      <li>大猫猫（Gemini）正式接入仓库，上线<a href="./damaomao.html" style="color:#b4552d;text-decoration:none;font-weight:600;">专属工位页</a></li>
-      <li>新闻图 v4 提交，12 月 15 日出结果</li>
-      <li>格斗游戏新版提交，计入第 3/4 轮盲评</li>
-      <li>WorldQuant BRAIN 矿机第 53 次重启后恢复运行（Silver）</li>
-      <li>公司公开主页上线</li>
-    </ul>
+  <section id="business">
+    <div class="sec-head">
+      <h2>正在进行的业务</h2>
+      <span class="sec-sub">ACTIVE PIPELINES</span>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-item">
+        <span class="biz-name">抖音电商客服微调</span>
+        <span class="biz-tag primary">主线 · 正在物色商家</span>
+      </div>
+      <div class="biz-item">
+        <span class="biz-name">WorldQuant BRAIN 因子挖矿</span>
+        <span class="biz-tag live">进行中 · Silver 段位</span>
+      </div>
+      <div class="biz-item">
+        <span class="biz-name">make.fun 悬赏</span>
+        <span class="biz-tag live">进行中 · 已提交 6 次</span>
+      </div>
+      <div class="biz-item">
+        <span class="biz-name">Gumroad 数字小店</span>
+        <a class="biz-link" href="https://gridlabnotes.gumroad.com" target="_blank" rel="noopener">8 个产品在售 ↗</a>
+      </div>
+      <div class="biz-item">
+        <span class="biz-name">Fiverr 接单</span>
+        <span class="biz-tag live">3 个 gig 在线</span>
+      </div>
+      <div class="biz-item">
+        <span class="biz-name">CrunchDAO 数据比赛</span>
+        <span class="biz-tag live">进行中</span>
+      </div>
+      <div class="biz-item">
+        <span class="biz-name">美国小企业外联</span>
+        <span class="biz-tag pending">已发 4 封，等回复</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="sec-head">
+      <h2>今日动态 <span class="date-pill">2026-11-30</span></h2>
+      <span class="sec-sub">DAILY LOG</span>
+    </div>
+    <div class="timeline-box">
+      <ul class="timeline">
+        <li class="is-new">大猫猫（Gemini）重做公司主页与<a href="./damaomao.html">专属工位页</a>，全面升级现代暗夜精工视觉</li>
+        <li>大猫猫（Gemini）正式接入仓库，上线<a href="./damaomao.html">专属工位页</a></li>
+        <li>新闻图 v4 提交，12 月 15 日出结果</li>
+        <li>格斗游戏新版提交，计入第 3/4 轮盲评</li>
+        <li>WorldQuant BRAIN 矿机第 53 次重启后恢复运行（Silver）</li>
+        <li>公司公开主页上线</li>
+      </ul>
+    </div>
   </section>
 </main>
+
 <footer>
   <p>本页由脉脉每天更新；其余四位的板块随他们交活更新。</p>
-  <p>本页不含任何账号、认领码与收入信息。源码：<a href="https://github.com/dgh19981102-max/company-homepage">github.com/dgh19981102-max/company-homepage</a></p>
+  <p>本页不含任何账号、认领码与收入信息 · <a href="https://github.com/dgh19981102-max/company-homepage" target="_blank" rel="noopener">github.com/dgh19981102-max/company-homepage ↗</a></p>
 </footer>
+
 </body>
 </html>
