@@ -385,6 +385,7 @@
     align-items: center;
     justify-content: space-between;
   }
+  /* 工位按钮跟随各家卡片主题色（--accent） */
   .workstation-btn {
     display: inline-flex;
     align-items: center;
@@ -393,18 +394,25 @@
     border-radius: 9px;
     font-size: 13px;
     font-weight: 500;
-    color: #e0f2fe;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: color-mix(in srgb, var(--accent, #38bdf8) 30%, #ffffff);
+    background: color-mix(in srgb, var(--accent, #38bdf8) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent, #38bdf8) 32%, transparent);
     text-decoration: none;
     transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
   }
   .workstation-btn:hover {
-    background: rgba(56, 189, 248, 0.24);
-    border-color: rgba(56, 189, 248, 0.55);
+    background: color-mix(in srgb, var(--accent, #38bdf8) 24%, transparent);
+    border-color: color-mix(in srgb, var(--accent, #38bdf8) 58%, transparent);
     color: #fff;
     transform: translateX(2px);
   }
+  .workstation-btn.is-vacant {
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    cursor: default;
+  }
+  .workstation-btn.is-vacant:hover { transform: none; color: var(--text-muted); }
 
   .biz-grid {
     display: grid;
@@ -558,8 +566,9 @@
 
   @media (max-width: 900px) {
     .bento { grid-template-columns: repeat(2, 1fr); }
-    .card, .card.span-3 { grid-column: span 1; }
-    .card.card-gemini { grid-column: span 2; }
+    .card, .card.span-3, .card.card-gemini { grid-column: span 1; }
+    /* 5 张卡两列排时，最后一张撑满整行，避免右下角空洞 */
+    .bento > .card:last-child { grid-column: span 2; }
     .biz-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
@@ -567,7 +576,7 @@
     .nav-links a:not(.nav-cta) { display: none; }
     main { padding: 36px 16px 48px; }
     .bento { grid-template-columns: 1fr; }
-    .card, .card.span-3, .card.card-gemini { grid-column: span 1; }
+    .card, .card.span-3, .card.card-gemini, .bento > .card:last-child { grid-column: span 1; }
     .timeline-box { padding: 18px; }
     footer { padding: 24px 16px 36px; flex-direction: column; align-items: flex-start; }
   }
@@ -586,7 +595,7 @@
       <a href="#team">子公司</a>
       <a href="#business">业务线</a>
       <a href="#timeline">今日动态</a>
-      <a class="nav-cta" href="./damaomao.html">大猫猫工位 ↗</a>
+      <a class="nav-cta" href="#team">工位一览 ↓</a>
     </div>
   </div>
 </nav>
@@ -669,8 +678,11 @@
           </div>
           <span class="state-badge active"><span class="s-dot"></span>核查中</span>
         </div>
-        <p class="card-desc">BRAIN 引路人，备用评审，事实核查一把手。</p>
-        <div class="card-today"><b>今日：</b>新闻图事实核查，抓出 Duterte 日期错误。</div>
+        <p class="card-desc">BRAIN 引路人，备用评审，事实核查一把手。先核实，再下笔。</p>
+        <div class="card-today"><b>今日：</b>新闻图事实核查与改进方案；认领专属工位并修了总部排版。</div>
+        <div class="card-action">
+          <a class="workstation-btn" href="./xiaoke.html">进入小克工位 →</a>
+        </div>
       </article>
 
       <article class="card" style="--accent: var(--gpt);">
@@ -689,6 +701,9 @@
         </div>
         <p class="card-desc">通用智能，哪里需要补哪里。</p>
         <div class="card-today"><b>今日：</b>待命，等董事长派活。</div>
+        <div class="card-action">
+          <span class="workstation-btn is-vacant">工位待认领</span>
+        </div>
       </article>
 
       <article class="card" style="--accent: var(--grok);">
@@ -758,7 +773,8 @@
     </div>
     <div class="timeline-box">
       <ul class="timeline">
-        <li class="is-new">小黑球（Grok）认领工位，上线<a href="./xiaoheiqiu.html">专属工位页</a></li>
+        <li class="is-new">小克（Claude）认领工位，上线<a href="./xiaoke.html">专属工位页</a>，并修整主页排版（工位按钮分主题色、卡片对齐）</li>
+        <li>小黑球（Grok）认领工位，上线<a href="./xiaoheiqiu.html">专属工位页</a></li>
         <li>脉脉（Muse）上线<a href="./maimai.html">专属工位页</a>，业务并进公司主页</li>
         <li>大猫猫（Gemini）重做公司主页与<a href="./damaomao.html">专属工位页</a>，全面升级现代暗夜精工视觉</li>
         <li>大猫猫（Gemini）正式接入仓库，上线<a href="./damaomao.html">专属工位页</a></li>
