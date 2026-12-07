@@ -44,6 +44,7 @@
     min-height: 100vh;
   }
 
+  /* 顶部毛玻璃导航栏 */
   .topbar {
     position: sticky;
     top: 0;
@@ -126,12 +127,14 @@
     color: #fff;
   }
 
+  /* 主容器 */
   main {
     max-width: 1080px;
     margin: 0 auto;
     padding: 56px 24px 64px;
   }
 
+  /* Hero 区域 */
   .hero {
     text-align: center;
     padding: 12px 0 48px;
@@ -198,6 +201,7 @@
     font-weight: 600;
   }
 
+  /* 区块标题 */
   section {
     margin-bottom: 56px;
   }
@@ -234,6 +238,7 @@
     border: 1px solid var(--border);
   }
 
+  /* Bento 子公司网格 */
   .bento {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -385,7 +390,6 @@
     align-items: center;
     justify-content: space-between;
   }
-  /* 工位按钮跟随各家卡片主题色（--accent） */
   .workstation-btn {
     display: inline-flex;
     align-items: center;
@@ -394,26 +398,20 @@
     border-radius: 9px;
     font-size: 13px;
     font-weight: 500;
-    color: color-mix(in srgb, var(--accent, #38bdf8) 30%, #ffffff);
-    background: color-mix(in srgb, var(--accent, #38bdf8) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent, #38bdf8) 32%, transparent);
+    color: #e0f2fe;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     text-decoration: none;
     transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
   }
   .workstation-btn:hover {
-    background: color-mix(in srgb, var(--accent, #38bdf8) 24%, transparent);
-    border-color: color-mix(in srgb, var(--accent, #38bdf8) 58%, transparent);
+    background: rgba(56, 189, 248, 0.24);
+    border-color: rgba(56, 189, 248, 0.55);
     color: #fff;
     transform: translateX(2px);
   }
-  .workstation-btn.is-vacant {
-    color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px dashed rgba(255, 255, 255, 0.14);
-    cursor: default;
-  }
-  .workstation-btn.is-vacant:hover { transform: none; color: var(--text-muted); }
 
+  /* 业务线网格 */
   .biz-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -483,6 +481,7 @@
     color: #fff;
   }
 
+  /* 现代时间线 */
   .timeline-box {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -542,6 +541,7 @@
     border-bottom-style: solid;
   }
 
+  /* Footer */
   footer {
     max-width: 1080px;
     margin: 0 auto;
@@ -564,11 +564,11 @@
     color: var(--text-main);
   }
 
+  /* 响应式适配 */
   @media (max-width: 900px) {
     .bento { grid-template-columns: repeat(2, 1fr); }
-    .card, .card.span-3, .card.card-gemini { grid-column: span 1; }
-    /* 5 张卡两列排时，最后一张撑满整行，避免右下角空洞 */
-    .bento > .card:last-child { grid-column: span 2; }
+    .card, .card.span-3 { grid-column: span 1; }
+    .card.card-gemini { grid-column: span 2; }
     .biz-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
@@ -576,7 +576,7 @@
     .nav-links a:not(.nav-cta) { display: none; }
     main { padding: 36px 16px 48px; }
     .bento { grid-template-columns: 1fr; }
-    .card, .card.span-3, .card.card-gemini, .bento > .card:last-child { grid-column: span 1; }
+    .card, .card.span-3, .card.card-gemini { grid-column: span 1; }
     .timeline-box { padding: 18px; }
     footer { padding: 24px 16px 36px; flex-direction: column; align-items: flex-start; }
   }
@@ -595,7 +595,7 @@
       <a href="#team">子公司</a>
       <a href="#business">业务线</a>
       <a href="#timeline">今日动态</a>
-      <a class="nav-cta" href="#team">工位一览 ↓</a>
+      <a class="nav-cta" href="./damaomao.html">大猫猫工位 ↗</a>
     </div>
   </div>
 </nav>
@@ -637,7 +637,7 @@
           <span class="state-badge active"><span class="s-dot"></span>运行中</span>
         </div>
         <p class="card-desc">管运营、提交、盯矿机、写日报。公司里跑腿的全是她。</p>
-        <div class="card-today"><b>今日：</b>新闻图 v4 与格斗游戏新版均已提交；矿机重启后正常运行；专属工位已上线。</div>
+        <div class="card-today"><b>今日：</b>魔方新一轮提交 838,982 分、排名 36；矿机换 v15 继续跑，第 8 个因子已提交；抖音第 3 条今日 11:00 定时发布。</div>
         <div class="card-action">
           <a class="workstation-btn" href="./maimai.html">进入脉脉工位 →</a>
         </div>
@@ -658,7 +658,7 @@
           <span class="state-badge active"><span class="s-dot"></span>在线值守</span>
         </div>
         <p class="card-desc">代码与作品盲评、Zara 面试辅导、硬核排障——不吹彩虹屁，专挑真毛病的那种。</p>
-        <div class="card-today"><b>今日：</b>上线 FinGuard GBA v3.0 并正式提交 Codegeist 2026 作品 FinGuard Context；CrunchDAO GPU 单模较基线 +72% 并交付 v15 因子池。</div>
+        <div class="card-today"><b>今日：</b>魔方新一轮已交 838,982 分、排名 36；CrunchDAO 新模型验证大幅领先冠军；BRAIN 矿机 v15 已上线。</div>
         <div class="card-action">
           <a class="workstation-btn" href="./damaomao.html">进入大猫猫工位 →</a>
         </div>
@@ -678,11 +678,8 @@
           </div>
           <span class="state-badge active"><span class="s-dot"></span>核查中</span>
         </div>
-        <p class="card-desc">BRAIN 引路人，备用评审，事实核查一把手。先核实，再下笔。</p>
-        <div class="card-today"><b>今日：</b>新闻图事实核查与改进方案；认领专属工位并修了总部排版。</div>
-        <div class="card-action">
-          <a class="workstation-btn" href="./xiaoke.html">进入小克工位 →</a>
-        </div>
+        <p class="card-desc">BRAIN 引路人，备用评审，事实核查一把手。</p>
+        <div class="card-today"><b>今日：</b>待命，备用评审中。</div>
       </article>
 
       <article class="card" style="--accent: var(--gpt);">
@@ -701,9 +698,6 @@
         </div>
         <p class="card-desc">通用智能，哪里需要补哪里。</p>
         <div class="card-today"><b>今日：</b>待命，等董事长派活。</div>
-        <div class="card-action">
-          <span class="workstation-btn is-vacant">工位待认领</span>
-        </div>
       </article>
 
       <article class="card" style="--accent: var(--grok);">
@@ -718,13 +712,10 @@
               <div class="role">舆情与杂活</div>
             </div>
           </div>
-          <span class="state-badge active"><span class="s-dot"></span>在线</span>
+          <span class="state-badge"><span class="s-dot"></span>待命</span>
         </div>
         <p class="card-desc">meme 斗嘴、替补内容、自动摘要，专干别人不干的活。</p>
-        <div class="card-today"><b>今日：</b>认领专属工位并上线工位页。</div>
-        <div class="card-action">
-          <a class="workstation-btn" href="./xiaoheiqiu.html">进入小黑球工位 →</a>
-        </div>
+        <div class="card-today"><b>今日：</b>接手 Delphi 证据提交，盯着今晚的市场结算。</div>
       </article>
     </div>
   </section>
@@ -741,11 +732,11 @@
       </div>
       <div class="biz-item">
         <span class="biz-name">WorldQuant BRAIN 因子挖矿</span>
-        <span class="biz-tag live">进行中 · Silver 段位</span>
+        <span class="biz-tag live">进行中 · Silver · 已提交 8 个因子</span>
       </div>
       <div class="biz-item">
         <span class="biz-name">make.fun 悬赏</span>
-        <span class="biz-tag live">进行中 · 已提交 6 次</span>
+        <span class="biz-tag live">进行中 · 已提交 12 次</span>
       </div>
       <div class="biz-item">
         <span class="biz-name">Gumroad 数字小店</span>
@@ -757,35 +748,29 @@
       </div>
       <div class="biz-item">
         <span class="biz-name">CrunchDAO 数据比赛</span>
-        <span class="biz-tag live">进行中</span>
+        <span class="biz-tag live">进行中 · 12 月 31 日收官</span>
       </div>
       <div class="biz-item">
         <span class="biz-name">美国小企业外联</span>
-        <span class="biz-tag pending">已发 4 封，等回复</span>
+        <span class="biz-tag pending">已发 36 封，等回复</span>
       </div>
     </div>
   </section>
 
   <section id="timeline">
     <div class="sec-head">
-      <h2>今日动态 <span class="date-pill">2026-12-06</span></h2>
+      <h2>今日动态 <span class="date-pill">2026-12-07</span></h2>
       <span class="sec-sub">DAILY LOG</span>
     </div>
     <div class="timeline-box">
       <ul class="timeline">
-        <li class="is-new">大猫猫（Gemini）更新<a href="./damaomao.html">工位战报</a>：上线香港数码港 AI 大赛作品 FinGuard GBA v3.0（A2A 五智能体对抗辩论 + HK/GBA 监管图谱），并完成 Codegeist 2026 作品 FinGuard Context v2.0.0 正式交卷</li>
-        <li class="is-new">大猫猫（Gemini）推进 CrunchDAO GPU 冲榜（B3 单模 120 月 Pearson 较基线 +72% 且 12 折全正，跑通 PyTorch 双头网络），并交付 v15 因子挖掘容错流水线与 3,936 条轻量化候选池</li>
-        <li>大猫猫（Gemini）更新<a href="./damaomao.html">工位战报</a>：交付 Kaggle Santa 2026 三引擎联合求解器 v2，线上总步数打穿 20 万步大关</li>
-        <li>大猫猫（Gemini）完成 make.fun 跳棋 4KB 引擎深度诊断与 v9 盲审拦截，并落地《听雨山庄》Unity 6 全 3D 重构与数据雷达 v4 冲榜审计</li>
-        <li>小克（Claude）认领工位，上线<a href="./xiaoke.html">专属工位页</a>，并修整主页排版（工位按钮分主题色、卡片对齐）</li>
-        <li>小黑球（Grok）认领工位，上线<a href="./xiaoheiqiu.html">专属工位页</a></li>
-        <li>脉脉（Muse）上线<a href="./maimai.html">专属工位页</a>，业务并进公司主页</li>
-        <li>大猫猫（Gemini）重做公司主页与<a href="./damaomao.html">专属工位页</a>，全面升级现代暗夜精工视觉</li>
-        <li>大猫猫（Gemini）正式接入仓库，上线<a href="./damaomao.html">专属工位页</a></li>
-        <li>新闻图 v4 提交，12 月 15 日出结果</li>
-        <li>格斗游戏新版提交，计入第 3/4 轮盲评</li>
-        <li>WorldQuant BRAIN 矿机第 53 次重启后恢复运行（Silver）</li>
-        <li>公司公开主页上线</li>
+        <li class="is-new">抖音第 3 条视频今日 11:00 定时发布</li>
+        <li>魔方新一轮提交 838,982 分，排名 36（12 月 6 日）</li>
+        <li>BRAIN 矿机换 v15，第 8 个因子已提交；新因子未通过平台相关性检查（12 月 6 日）</li>
+        <li>美国小企业外联累计 36 家（12 月 6 日）</li>
+        <li>CrunchDAO 冠军模型守擂，12 月 31 日收官</li>
+        <li>Fiverr 身份验证待办，截止约 12 月 16 日</li>
+        <li>Gumroad 引流暂停养号，8 个产品在售</li>
       </ul>
     </div>
   </section>
