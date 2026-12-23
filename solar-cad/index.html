@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar PV Permit Plansets & Electrical SLD Drafting | Fast CAD Turnaround</title>
+  <style>
+    :root {
+      --bg: #0b1220; --surface: #111c30; --border: #1e293b;
+      --text: #f8fafc; --muted: #94a3b8; --cyan: #38bdf8; --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    nav { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+    .logo span { color: var(--cyan); }
+    .btn {
+      background: var(--cyan); color: #082f49; font-weight: 700; text-decoration: none;
+      padding: 10px 18px; border-radius: 8px; font-size: 14px; display: inline-block;
+    }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid #334155; }
+
+    .hero { padding: 56px 0 40px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 40px; line-height: 1.14; margin-bottom: 16px; }
+    .hero p { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
+    .hero-img { width: 100%; border-radius: 14px; border: 1px solid #334155; box-shadow: 0 20px 50px rgba(0,0,0,0.45); display: block; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .section { padding: 44px 0; }
+    .section h2 { font-size: 28px; margin-bottom: 10px; text-align: center; }
+    .section .sub { text-align: center; color: var(--muted); margin-bottom: 30px; font-size: 15px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } .hero h1 { font-size: 30px; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(56,189,248,0.4); }
+    .price { font-size: 36px; font-weight: 800; margin: 12px 0 6px; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    ul { list-style: none; margin: 16px 0 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #cbd5e1; }
+    ul li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+
+    .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 860px) { .specs-grid { grid-template-columns: 1fr; } }
+    .spec-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .spec-box h4 { color: var(--cyan); margin-bottom: 6px; font-size: 15px; }
+    .spec-box p { font-size: 13.5px; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="logo">Solar<span>CAD</span> Engineering Desk</div>
+      <a class="btn" href="#pricing">Per-Project Pricing</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="pill">For US Solar Installers & EPC Contractors</div>
+        <h1>AHJ-Ready Solar PV Permit Plansets & Electrical SLDs in 24–48 Hours</h1>
+        <p>Stop bottlenecking your install crew waiting 5–7 days for permit drawings or paying full-time CAD overhead. Send your roof sketch & equipment list—get cleanly layered AutoCAD DWG + print-ready PDF plansets backed by power-systems engineering.</p>
+        <div class="hero-btns">
+          <a class="btn" href="#pricing">View Fixed Per-Job Rates ($99–$299)</a>
+          <a class="btn btn-outline" href="#deliverables">What's Included</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-img" src="./cover.jpg" alt="Residential Solar PV Permit Layout and Electrical Single-Line Diagram Blueprint" />
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Simple Fixed-Price Per Planset</h2>
+      <p class="sub">Zero monthly commitment. Fast turnaround for teams running 3–15 installs per month.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Electrical SLD Only</h3>
+            <div class="price">$99 <span>/ job</span></div>
+            <p style="font-size:13px;color:var(--muted)">Fast electrical single-line diagram or redline update.</p>
+            <ul>
+              <li>Clean Electrical Single-Line Diagram (SLD)</li>
+              <li>String sizing, inverter & OCPD callouts</li>
+              <li>NEC-aligned conduit & conductor specs</li>
+              <li>Delivered in editable DWG + print PDF</li>
+              <li>24–48 hour turnaround + 2 revisions</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" style="text-align:center" href="#deliverables">Order SLD Package</a>
+        </div>
+
+        <div class="card featured">
+          <div>
+            <span class="pill" style="margin-bottom:10px">Most Popular · Per Planset</span>
+            <h3>Full Residential PV Planset</h3>
+            <div class="price">$189 <span>/ planset</span></div>
+            <p style="font-size:13px;color:var(--muted)">Complete permit-ready drawing set for residential solar.</p>
+            <ul>
+              <li>Cover Sheet, Site Plan & Roof Array Layout</li>
+              <li>Electrical Single-Line Diagram (SLD)</li>
+              <li>Attachment / Racking & Equipment Spec Sheets</li>
+              <li>Warning Labels & Placards Sheet</li>
+              <li>48-hour delivery + priority AHJ redline support</li>
+            </ul>
+          </div>
+          <a class="btn" style="text-align:center" href="#deliverables">Request Pilot Planset</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>PV + BESS Storage Package</h3>
+            <div class="price">$299 <span>/ planset</span></div>
+            <p style="font-size:13px;color:var(--muted)">Solar + battery backup & utility interconnection set.</p>
+            <ul>
+              <li>Full Residential PV Permit Planset</li>
+              <li>Battery Energy Storage (BESS) layout & backup load details</li>
+              <li>Utility interconnection SLD / 3-line structure</li>
+              <li>Load calculation & equipment cutsheet organization</li>
+              <li>Priority redline turnaround until permit approval</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" style="text-align:center" href="#deliverables">Request PV + BESS Set</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deliverables">
+      <h2>Built by an Electrical & Power-Systems Engineer</h2>
+      <p class="sub">Not blind template copy-paste—every planset is cross-checked for electrical consistency.</p>
+      <div class="specs-grid">
+        <div class="spec-box">
+          <h4>Clean AutoCAD Layers</h4>
+          <p>Delivered in both organized DWG source files and crisp 11×17 / 24×36 print-ready PDF sets for seamless AHJ & utility portals.</p>
+        </div>
+        <div class="spec-box">
+          <h4>PV + BESS Engineering Depth</h4>
+          <p>Backed by hands-on power systems, microgrid/battery modeling (MATLAB/Simulink), and industrial AutoCAD/SolidWorks drafting.</p>
+        </div>
+        <div class="spec-box">
+          <h4>Zero-Risk Pilot Test</h4>
+          <p>Send a past job's roof sketch or an urgent redline revision first—verify our drawing quality and speed before committing ongoing volume.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      SolarCAD Engineering Desk · Fast Per-Job Solar Permit Plansets & Electrical SLD Drafting
+    </footer>
+  </div>
+</body>
+</html>
